@@ -38,6 +38,10 @@ resource "cloudflare_zero_trust_access_application" "application" {
   app_launcher_visible = lookup(each.value, "app_launcher_visible", null)
   cors_headers         = lookup(each.value, "cors_headers", null)
 
+  # Sends OPTIONS preflights to the origin without an Access check, so the
+  # origin answers CORS itself. The API rejects it together with `cors_headers`.
+  options_preflight_bypass = lookup(each.value, "options_preflight_bypass", null)
+
   enable_binding_cookie      = lookup(each.value, "enable_binding_cookie", null)
   http_only_cookie_attribute = lookup(each.value, "http_only_cookie_attribute", null)
   same_site_cookie_attribute = lookup(each.value, "same_site_cookie_attribute", null)

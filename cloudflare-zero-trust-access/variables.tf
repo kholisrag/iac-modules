@@ -11,8 +11,8 @@ variable "applications" {
     Per-application keys mirror `cloudflare_zero_trust_access_application`:
     `name`, `type`, `domain`, `destinations`, `session_duration`,
     `allowed_idps`, `auto_redirect_to_identity`, `allow_authenticate_via_warp`,
-    `app_launcher_visible`, `cors_headers`, `policies`, `tags`, and the
-    cookie-attribute flags.
+    `app_launcher_visible`, `cors_headers`, `options_preflight_bypass`,
+    `policies`, `tags`, and the cookie-attribute flags.
 
     `policies` is a list, and each entry takes one of two forms:
 
@@ -31,6 +31,11 @@ variable "applications" {
     Client session count as the user's identity for this application, with no
     IdP prompt. `false` always requires a direct IdP login. Either value
     overrides the organisation-wide setting; leaving it unset inherits it.
+
+    `options_preflight_bypass = true` lets OPTIONS preflights reach the origin
+    without an Access check (a browser never sends cookies on a preflight, so
+    Access would answer 403). The origin then owns CORS. It cannot be combined
+    with `cors_headers`.
 
     `account_id` and `zone_id` are mutually exclusive. An application scoped to
     a zone must set `zone_id` and explicitly set `account_id = null`, or the
