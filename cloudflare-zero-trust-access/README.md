@@ -93,6 +93,12 @@ is added in the same change.
 `true` accepts a WARP session as identity for this application; `false` forces
 an IdP login even when the organisation allows WARP. Leave it unset to inherit.
 
+**`options_preflight_bypass` hands CORS to the origin.** A browser never sends
+cookies on an OPTIONS preflight, so Access answers it with a 403 even for a
+signed-in user. `true` sends preflights straight to the origin, which must then
+enforce CORS itself. The provider rejects it together with `cors_headers`: pick
+one. Only the preflight skips Access; the request that follows is still checked.
+
 **`account_id` and `zone_id` are mutually exclusive.** This module defaults
 `account_id` from `var.account_id`, so a zone-scoped application must set
 `zone_id` *and* `account_id = null` explicitly.
