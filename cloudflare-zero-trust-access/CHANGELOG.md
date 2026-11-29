@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/kholisrag/iac-modules/compare/cloudflare-zero-trust-access-v0.2.0...cloudflare-zero-trust-access-v0.3.0) (2026-11-29)
+
+
+### Features
+
+* **cloudflare-zero-trust-access:** pass options_preflight_bypass through to the application ([#25](https://github.com/kholisrag/iac-modules/issues/25)) ([8c95e91](https://github.com/kholisrag/iac-modules/commit/8c95e91c892a64b2b6c8600f4dd97b9a42fdb371))
+
 ## [0.2.0](https://github.com/kholisrag/iac-modules/compare/cloudflare-zero-trust-access-v0.1.1...cloudflare-zero-trust-access-v0.2.0) (2026-11-27)
 
 
