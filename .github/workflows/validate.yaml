@@ -33,7 +33,7 @@ jobs:
 
       - uses: opentofu/setup-opentofu@v1
         with:
-          tofu_version: 1.10.7
+          tofu_version: 1.13.11
           tofu_wrapper: false
 
       - run: tofu fmt -check -recursive -diff .
@@ -50,7 +50,7 @@ jobs:
 
       - uses: opentofu/setup-opentofu@v1
         with:
-          tofu_version: 1.10.7
+          tofu_version: 1.13.11
           tofu_wrapper: false
 
       - name: tofu init + validate
