@@ -87,7 +87,7 @@ re-reading first.
 `validate.yaml` runs `tofu fmt -check -recursive -diff .` once, then `tofu init
 -backend=false -input=false` and `tofu validate` in a matrix over
 `jq '.packages | keys' release-please-config.json` — so **a module missing from
-that file is never validated.** OpenTofu 1.10.7. Run the same locally:
+that file is never validated.** OpenTofu 1.13.11. Run the same locally:
 
 ```bash
 tofu fmt -recursive
